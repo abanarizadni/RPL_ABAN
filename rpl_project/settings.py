@@ -7,24 +7,15 @@ from pathlib import Path
 import os
 import dj_database_url
 
-
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
+# BASE DIRECTORY
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-
-
-
-# SECURITY WARNING: keep the secret key used in production secret!
+# SECURITY
 SECRET_KEY = 'django-insecure-)h$0=p@x%s6l3+u1ca51(aw!_va8_2@z0ozo!$h@%-dw-s!m^y'
-
-# SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
-
 ALLOWED_HOSTS = ["*"]
 
-
-# Application definition
-
+# APPLICATIONS
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -36,6 +27,7 @@ INSTALLED_APPS = [
     'accounts',
 ]
 
+# MIDDLEWARE
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
@@ -49,6 +41,7 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = 'rpl_project.urls'
 
+# TEMPLATES
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
@@ -65,13 +58,9 @@ TEMPLATES = [
     }
 ]
 
-
 WSGI_APPLICATION = 'rpl_project.wsgi.application'
 
-
-# Database
-
-
+# DATABASE (SQLite default)
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
@@ -79,7 +68,7 @@ DATABASES = {
     }
 }
 
-# Password validation
+# PASSWORD VALIDATION
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
     {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
@@ -87,27 +76,25 @@ AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
 ]
 
-
-# Internationalization
-
-
+# INTERNATIONALIZATION
 LANGUAGE_CODE = 'en-us'
-
 TIME_ZONE = 'UTC'
-
 USE_I18N = True
-
 USE_TZ = True
 
-STATIC FILES
-STATIC_URL = '/static/'        
+# STATIC FILES → sudah diperbaiki 🔥
+# ---------------------------------------
+# STATIC FILES
+STATIC_URL = '/static/'
+
 STATICFILES_DIRS = [
     BASE_DIR / "mahasiswa" / "static",
 ]
 
-
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
-# 🧱 DEFAULT PRIMARY KEY
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+# ---------------------------------------
+
+# DEFAULT PRIMARY KEY
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
